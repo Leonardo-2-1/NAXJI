@@ -79,7 +79,7 @@ Primero revise todas las migraciones aditivas de `database/migrations/` en el or
 | `NAXJI_PMV3_ENABLED` | `true` después de aplicar la migración y asignar perfiles/áreas/roles |
 | `NAXJI_CORS_ORIGINS`, `NAXJI_AUTH_ALLOWED_ORIGINS` | Orígenes concretos del frontend, sin comodín |
 | `NAXJI_AUTH_COOKIE_SECURE` | `true` en HTTPS |
-| `NAXJI_AUTH_COOKIE_SAMESITE` | `strict` por defecto; `none` solo con Secure cuando se necesite sesión entre sitios distintos |
+| `NAXJI_AUTH_COOKIE_SAMESITE` | `none` por defecto para Pages + Railway; Secure y HttpOnly obligatorios. Admite `strict`/`lax` para otros despliegues HTTPS |
 | `NAXJI_API_DOCS_ENABLED` | `false` si el despliegue público no necesita Swagger/OpenAPI |
 | `NAXJI_OLLAMA_TIMEOUT_SECONDS`, `NAXJI_EMBEDDING_TIMEOUT_SECONDS` | Límites explícitos; comenzar por los valores de `.env.example` y medir |
 | `NAXJI_RAG_CHUNK_SIZE/CHUNK_OVERLAP/MAX_CHUNKS/TOP_K/MIN_SIMILARITY/CONTEXT_CHARS/LEASE_SECONDS/PROCESSING_REVISION` | Conservar inicialmente 1200/180/2000/6/0.5/8000/1800/1; calibrar con corpus propio |

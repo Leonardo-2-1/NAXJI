@@ -19,7 +19,9 @@ test("acceso y protección de rutas sin caché de permisos ni tokens persistidos
   let root, vite, session, auth, api, requests, state;
   const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
   async function settle(check) {
-    for (let i = 0; i < 100; i++) {
+    // La carga diferida de Vite en Windows puede superar un segundo en frio.
+    const deadline = Date.now() + 10000;
+    while (Date.now() < deadline) {
       await act(async () => { await pause(10); });
       if (check()) return;
     }
@@ -62,7 +64,8 @@ test("acceso y protección de rutas sin caché de permisos ni tokens persistidos
         { status, data: { detail: `Error de prueba HTTP ${status}` }, config });
       return { status, data, config, headers: {}, statusText: "OK" };
     };
-    vite = await createServer({ logLevel: "error", server: { middlewareMode: true, hmr: false, ws: false }, appType: "custom" });
+    vite = await createServer({ logLevel: "error", server: { middlewareMode: true, hmr: false, ws: false },
+      appType: "custom", optimizeDeps: { noDiscovery: true, include: [] } });
     const { default: App } = await vite.ssrLoadModule("/src/adapters/in/web/App.jsx");
     session = await vite.ssrLoadModule("/src/adapters/in/web/services/session.js");
     auth = await vite.ssrLoadModule("/src/adapters/in/web/services/authService.js");

@@ -27,6 +27,8 @@ se conservan. La activación externa permanece deshabilitada por defecto.
 - [Implementación, permisos y contratos PMV2](docs/PMV2_IMPLEMENTACION.md).
 - [Pruebas, métricas y límites de la validación](docs/PMV2_PRUEBAS.md).
 - [Instalación y activación explícita](docs/PMV2_GUIA_EJECUCION.md).
+- [Integración en Leonardo-2-1 y pruebas locales del 30/10/2026](docs/INTEGRACION_UPSTREAM_20261030.md).
+- [Actualización en Leonardo-2-1 del 26/11/2026](docs/INTEGRACION_LEONARDO_20261126.md).
 
 No se aplicaron migraciones ni se desplegó sobre Supabase compartido. Las pruebas
 reales usan PostgreSQL/pgvector desechable y Ollama local; Auth y Storage de ese
@@ -62,7 +64,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-pmv2.txt
 $env:NAXJI_PERSISTENCE_MODE = 'postgres'
 $env:NAXJI_AUTH_MODE = 'supabase'
-$env:NAXJI_AUTH_COOKIE_SECURE = 'false' # Solo desarrollo HTTP local
+$env:NAXJI_AUTH_COOKIE_SECURE = 'true' # Obligatorio para SameSite=None
 .\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -74,6 +76,11 @@ Configure las variables privadas según `.env.example` en su `.env` local exclui
 de Git. No sobrescriba un `.env` existente. PostgreSQL conserva datos al reiniciar.
 En otra terminal: `npm.cmd ci` y `npm.cmd run dev -- --host 127.0.0.1 --port 5173`.
 Abra http://127.0.0.1:5173 e inicie sesión con su cuenta Supabase existente.
+
+La cookie de renovación ahora exige `SameSite=None; Secure; HttpOnly` para el
+[despliegue temporal Pages + Railway](docs/AUTH_PAGES_RAILWAY.md). Para verificar
+sesiones reales localmente, use HTTPS; HTTP puede abrir la interfaz pero no es
+una prueba válida de persistencia de la cookie segura. No configure `Secure=false`.
 
 ## Generación con Ollama local
 

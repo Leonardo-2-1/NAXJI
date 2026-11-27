@@ -3,17 +3,21 @@ import math
 import httpx
 
 from src.domain.services.errores import ErrorServicio
+from src.infrastructure.configuration.settings import validar_conexion_ollama
 
 
 class EmbeddingsOllama:
-    def __init__(self, base_url, modelo="bge-m3:567m", dimension=1024, timeout=120, transport=None):
+    def __init__(self, base_url, modelo="bge-m3:567m", dimension=1024, timeout=120, transport=None,
+                 *, username=None, password=None):
+        validar_conexion_ollama(base_url, username, password)
+        self._auth = httpx.BasicAuth(username, password) if username and password else None
         self.base_url, self.modelo, self.dimension = base_url.rstrip("/"), modelo, dimension
         self.timeout, self.transport = timeout, transport
 
     def codificar(self, textos):
         try:
             with httpx.Client(timeout=self.timeout, transport=self.transport, follow_redirects=False,
-                              trust_env=False) as client:
+                              trust_env=False, auth=self._auth) as client:
                 response = client.post(self.base_url + "/api/embed",
                                        json={"model": self.modelo, "input": textos, "truncate": False})
                 response.raise_for_status()

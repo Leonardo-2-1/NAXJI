@@ -15,8 +15,8 @@ ollama pull qwen2.5:7b
 ollama pull bge-m3:567m
 ```
 
-`requirements-pmv2.txt` permite instalar también las dependencias backend vigentes
-sin restaurar el `requirements.txt` que ya estaba eliminado en esta copia local.
+`requirements-pmv2.txt` incluye `requirements.txt`, que contiene todas las
+dependencias backend y permite instalar PMV2 también en Railway.
 Mantiene scikit-learn 1.6.1, correspondiente a los modelos existentes.
 
 Conserve `.env` y `.env.local`; incorpore únicamente las variables necesarias de
@@ -44,11 +44,22 @@ NAXJI_RAG_CONTEXT_CHARS=8000
 NAXJI_RAG_PROCESSING_REVISION=1
 ```
 
-Reutilice sus `NAXJI_DB_*` y configuración Auth existentes. Para HTTP local,
-`NAXJI_AUTH_COOKIE_SECURE=false`; para HTTPS, true. La clave de Storage es privada,
+Reutilice sus `NAXJI_DB_*` y configuración Auth existentes. Mantenga
+`NAXJI_AUTH_COOKIE_SECURE=true`: la cookie `SameSite=None` requiere `Secure` y
+`HttpOnly`. Use HTTPS para las sesiones reales; consulte
+[el despliegue temporal Pages + Railway](AUTH_PAGES_RAILWAY.md).
+La clave de Storage es privada,
 con acceso al bucket, no la clave publicable del frontend. El adaptador espera
 credencial service_role utilizable como Bearer en la API Storage. No la registre
 en evidencias ni la comparta en el chat.
+
+Para Ollama mediante un túnel HTTPS protegido, configure `NAXJI_OLLAMA_BASE_URL`
+sin credenciales ni sufijo `/api/generate`, y ambas variables
+`NAXJI_OLLAMA_USERNAME` y `NAXJI_OLLAMA_PASSWORD` únicamente en el backend.
+La autenticación se aplica tanto a generación como a embeddings (`/api/embed`).
+No registre sus valores ni utilice variables `VITE_*`. Para Ollama local sin
+autenticación deje ambas ausentes. El modelo de embeddings debe estar instalado
+en el mismo servicio antes de activar RAG.
 
 ## SQL: primero en base aislada
 

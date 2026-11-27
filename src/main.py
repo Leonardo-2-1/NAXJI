@@ -13,7 +13,9 @@ from src.infrastructure.auth.mock import usuarios_demo
 from src.infrastructure.configuration.container import Container
 from src.infrastructure.configuration.settings import Settings
 from src.adapters.out.persistence.postgres import PersistenceError
-from src.infrastructure.auth.supabase import SupabaseAuth, SupabaseAuthSettings, AuthError
+from src.infrastructure.auth.supabase import (
+    SupabaseAuth, SupabaseAuthSettings, AuthError, REFRESH_COOKIE,
+)
 from src.domain.services.errores import ErrorServicio
 LimiteDocumental = importlib.import_module("src.adapters.in.limite_documental").LimiteDocumental
 
@@ -59,9 +61,7 @@ def create_app(settings: Settings | None = None, container: Container | None = N
             headers["WWW-Authenticate"] = "Bearer"
         response = JSONResponse(status_code=error.status, content={"detail": error.detail}, headers=headers)
         if request.url.path == "/auth/refresh" and error.status in (401, 403):
-            conf = request.app.state.auth.settings
-            response.delete_cookie("naxji_refresh", path="/", httponly=True,
-                                   secure=conf.cookie_secure, samesite=conf.cookie_samesite)
+            response.delete_cookie(REFRESH_COOKIE, **request.app.state.auth.settings.refresh_cookie_options())
         return response
 
     @app.exception_handler(RequestValidationError)

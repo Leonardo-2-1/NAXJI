@@ -136,7 +136,8 @@ class Container:
                 values.get("NAXJI_SUPABASE_URL", ""), values.get("NAXJI_STORAGE_SERVICE_KEY", ""),
                 settings.rag.storage_bucket, settings.rag.max_bytes), ExtractorArchivos(), EmbeddingsOllama(
                     settings.ollama_base_url, settings.rag.embedding_model, settings.rag.embedding_dimension,
-                    settings.rag.embedding_timeout), settings.rag)
+                    settings.rag.embedding_timeout, username=settings.ollama_username,
+                    password=settings.ollama_password), settings.rag)
 
         self.generar_borrador = GenerarBorrador(
             self.servicios,
@@ -144,6 +145,7 @@ class Container:
             generador if generador is not None else GeneradorBorradorOllama(OllamaAdapter(
                 model=settings.ollama_model, base_url=settings.ollama_base_url,
                 timeout_seconds=settings.ollama_timeout_seconds,
+                username=settings.ollama_username, password=settings.ollama_password,
             )),
             tiempo_maximo=settings.ollama_timeout_seconds + (settings.rag.embedding_timeout if self.documentos else 0),
             recuperador=self.documentos,

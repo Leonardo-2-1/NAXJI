@@ -18,7 +18,9 @@ def preparacion(settings, container):
     else:
         checks["memoria_temporal"] = True
     try:
-        with httpx.Client(timeout=2, trust_env=False, follow_redirects=False) as client:
+        auth = (httpx.BasicAuth(settings.ollama_username, settings.ollama_password)
+                if settings.ollama_username and settings.ollama_password else None)
+        with httpx.Client(timeout=2, trust_env=False, follow_redirects=False, auth=auth) as client:
             respuesta = client.get(settings.ollama_base_url + "/api/tags")
             respuesta.raise_for_status()
             modelos = {m["name"] for m in respuesta.json()["models"]}

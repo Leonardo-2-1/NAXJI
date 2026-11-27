@@ -14,6 +14,11 @@ import httpx
 from src.infrastructure.configuration.database import environment
 
 
+REFRESH_COOKIE = "naxji_refresh"
+# Despliegue temporal pages.dev + railway.app: cookie host-only del backend.
+REFRESH_COOKIE_OPTIONS = {"path": "/", "httponly": True, "secure": True, "samesite": "none"}
+
+
 class AuthError(Exception):
     def __init__(self, status=401, detail="Credenciales o sesión no válidas"):
         self.status, self.detail = status, detail
@@ -26,13 +31,15 @@ class SupabaseAuthSettings:
     publishable_key: str = field(repr=False)
     cookie_secure: bool = True
     allowed_origins: tuple[str, ...] = ("http://127.0.0.1:5173", "http://localhost:5173")
-    cookie_samesite: str = "strict"
+    cookie_samesite: str = "none"
 
     def __post_init__(self):
         if self.cookie_samesite not in {"strict", "lax", "none"}:
             raise ValueError("NAXJI_AUTH_COOKIE_SAMESITE debe ser strict, lax o none")
-        if self.cookie_samesite == "none" and not self.cookie_secure:
-            raise ValueError("SameSite=none requiere cookie Secure y HTTPS")
+        if self.cookie_secure is not True:
+            raise ValueError("NAXJI_AUTH_COOKIE_SECURE debe ser true: SameSite=None requiere Secure")
+        if any("*" in origin for origin in self.allowed_origins):
+            raise ValueError("Los orígenes de autenticación deben ser explícitos")
 
     @classmethod
     def from_env(cls):
@@ -59,7 +66,10 @@ class SupabaseAuthSettings:
         ).split(",") if o.strip())
         if any("*" in origin for origin in origins):
             raise ValueError("Los orígenes de autenticación deben ser explícitos")
-        return cls(url, key, secure == "true", origins, values.get("NAXJI_AUTH_COOKIE_SAMESITE", "strict").lower())
+        return cls(url, key, secure == "true", origins, values.get("NAXJI_AUTH_COOKIE_SAMESITE", "none").lower())
+
+    def refresh_cookie_options(self):
+        return {**REFRESH_COOKIE_OPTIONS, "samesite": self.cookie_samesite}
 
 
 class SupabaseAuth:

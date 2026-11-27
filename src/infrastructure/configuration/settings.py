@@ -5,6 +5,23 @@ from src.infrastructure.configuration.database import environment
 from src.infrastructure.configuration.rag import RagSettings
 
 
+def validar_conexion_ollama(base_url, username, password):
+    try:
+        url = urlsplit(base_url)
+        valida = (url.scheme in {"http", "https"} and url.hostname
+                  and url.username is None and url.password is None
+                  and not url.query and not url.fragment)
+        _ = url.port
+    except ValueError:
+        valida = False
+    if not valida:
+        raise ValueError("NAXJI_OLLAMA_BASE_URL debe ser una URL HTTP(S) sin credenciales ni query")
+    if bool(username) != bool(password):
+        raise ValueError("NAXJI_OLLAMA_USERNAME y NAXJI_OLLAMA_PASSWORD deben configurarse juntas")
+    if username and ":" in username:
+        raise ValueError("NAXJI_OLLAMA_USERNAME no admite dos puntos en HTTP Basic Authentication")
+
+
 @dataclass(frozen=True)
 class Settings:
     auth_mode: str = "mock"
@@ -13,6 +30,8 @@ class Settings:
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str = "qwen2.5:7b"
     ollama_timeout_seconds: float = 300.0
+    ollama_username: str | None = field(default=None, repr=False)
+    ollama_password: str | None = field(default=None, repr=False)
     rag: RagSettings = field(default_factory=RagSettings)
     pmv3_enabled: bool = False
     api_docs_enabled: bool = True
@@ -23,15 +42,7 @@ class Settings:
                or urlsplit(origin).query or urlsplit(origin).fragment or urlsplit(origin).username
                for origin in self.cors_origins):
             raise ValueError("NAXJI_CORS_ORIGINS requiere orígenes HTTP(S) explícitos sin comodines")
-        try:
-            url = urlsplit(self.ollama_base_url)
-            valida = (url.scheme in {"http", "https"} and url.hostname and not url.username
-                      and not url.password and not url.query and not url.fragment)
-            _ = url.port
-        except ValueError:
-            valida = False
-        if not valida:
-            raise ValueError("NAXJI_OLLAMA_BASE_URL debe ser una URL HTTP(S) sin credenciales ni query")
+        validar_conexion_ollama(self.ollama_base_url, self.ollama_username, self.ollama_password)
         if not self.ollama_model.strip() or len(self.ollama_model) > 150 or any(c.isspace() for c in self.ollama_model):
             raise ValueError("NAXJI_OLLAMA_MODEL debe identificar un modelo de hasta 150 caracteres")
         if not isfinite(self.ollama_timeout_seconds) or not 1 <= self.ollama_timeout_seconds <= 1800:
@@ -57,5 +68,7 @@ class Settings:
                    ollama_base_url=values.get("NAXJI_OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/"),
                    ollama_model=values.get("NAXJI_OLLAMA_MODEL", "qwen2.5:7b"),
                    ollama_timeout_seconds=timeout, rag=RagSettings.from_values(values),
+                   ollama_username=values.get("NAXJI_OLLAMA_USERNAME") or None,
+                   ollama_password=values.get("NAXJI_OLLAMA_PASSWORD") or None,
                    pmv3_enabled=values.get("NAXJI_PMV3_ENABLED", "false").lower() == "true",
                    api_docs_enabled=values.get("NAXJI_API_DOCS_ENABLED", "true").lower() == "true")

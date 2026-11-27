@@ -1,6 +1,8 @@
 from unittest.mock import Mock
+import base64
 import logging
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 
@@ -45,3 +47,27 @@ def test_readiness_es_privado_sanitizado_y_no_reemplaza_health(client, monkeypat
     assert r.status_code == 503 and r.json()["comprobaciones"]["ollama"] is False
     assert "secreto" not in r.text
     assert client.get("/health").status_code == 200
+
+
+@pytest.mark.parametrize("authenticated", [False, True])
+def test_readiness_usa_autenticacion_ollama_configurada(deps, monkeypatch, authenticated):
+    settings = Settings(ollama_base_url="https://tunnel.example.invalid",
+                        ollama_username="TEST_USER" if authenticated else None,
+                        ollama_password="TEST_PASSWORD" if authenticated else None)
+    requests = []
+    def respond(request):
+        requests.append(request)
+        return httpx.Response(200, json={"models": [{"name": settings.ollama_model}]})
+    original_client = httpx.Client
+    monkeypatch.setattr(diagnostico.httpx, "Client", lambda **kwargs: original_client(
+        **kwargs, transport=httpx.MockTransport(respond)))
+    result = diagnostico.preparacion(settings, deps)
+    assert result["ready"] is True
+    request, = requests
+    assert str(request.url) == "https://tunnel.example.invalid/api/tags"
+    if authenticated:
+        assert request.headers["authorization"] == "Basic " + base64.b64encode(
+            b"TEST_USER:TEST_PASSWORD").decode()
+    else:
+        assert "authorization" not in request.headers
+    assert "TEST_USER" not in str(result) and "TEST_PASSWORD" not in str(result)
