@@ -37,8 +37,10 @@ def configuracion(usuario: Usuario, deps: Dependencias):
 
 @router.get("/revision/informes")
 def listar(usuario: Usuario, deps: Dependencias, limite: Annotated[int, Query(ge=1, le=100)] = 25,
-           desplazamiento: Annotated[int, Query(ge=0)] = 0):
-    return servicio(deps).listar(usuario, limite, desplazamiento)
+           desplazamiento: Annotated[int, Query(ge=0)] = 0,
+           estado: Literal['BORRADOR','EN_REVISION','OBSERVADO','APROBADO','RECHAZADO','ARCHIVADO'] | None = None,
+           busqueda: Annotated[str, Query(max_length=200)] = ""):
+    return servicio(deps).listar(usuario, limite, desplazamiento, estado, busqueda)
 
 
 @router.get("/revision/informes/{informe_id}")

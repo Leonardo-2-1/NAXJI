@@ -23,6 +23,20 @@ pytestmark = pytest.mark.skipif(not os.getenv("NAXJI_TEST_PG_PORT"), reason="Pos
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_filtros_y_destino_de_revision_se_aplican_en_postgres(revision_db):
+    _, nuevo, iid, autor, revisor = revision_db
+    d = nuevo()
+    assert d.revision.listar(revisor, estado='EN_REVISION') == []
+    h = d.revision.enviar(iid, autor, 1)
+    listado = d.revision.listar(revisor, estado='EN_REVISION')
+    assert [i['id'] for i in listado] == [iid]
+    assert listado[0]['solicitud_id'] == d.informes.obtener_por_id(iid).solicitud_id
+    assert d.revision.listar(revisor, estado='BORRADOR') == []
+    assert d.revision.listar(revisor, busqueda='texto-que-no-existe') == []
+    assert d.revision.listar(replace(revisor, area_id=uuid4()), estado='EN_REVISION') == []
+    assert h['area_destino_id'] == revisor.area_id
+
+
 @pytest.fixture
 def revision_db(db_local):
     config, uid, _, iid, _ = db_local

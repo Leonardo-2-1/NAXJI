@@ -18,11 +18,11 @@ class RevisionPostgres(RevisionRepository):
         with self.uow.connection() as c:
             return c.execute(consulta("revision_postgres", "eventos"), (informe_id,)).fetchall()
 
-    def listar(self, usuario, limite, desplazamiento):
+    def listar(self, usuario, limite, desplazamiento, estado=None, busqueda=""):
         with self.uow.connection() as c:
             return c.execute(consulta("revision_postgres", "listar"), (
                 Rol.ADMINISTRADOR in usuario.roles, usuario.id, Rol.REVISOR in usuario.roles,
-                usuario.area_id, limite, desplazamiento)).fetchall()
+                usuario.area_id, estado, estado, busqueda, limite, desplazamiento)).fetchall()
 
     def auditoria(self, limite, desplazamiento, informe_id=None):
         with self.uow.connection() as c:

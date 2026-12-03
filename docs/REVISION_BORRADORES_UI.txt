@@ -1,0 +1,60 @@
+Revision e historial, y continuacion de borradores
+03/12/2026
+
+Nuevo comportamiento
+
+La ruta /borradores lista solicitudes guardadas, solicitudes listas para generar e
+informes en BORRADOR. "Continuar elaboracion" abre la misma solicitud y, cuando
+existe, su informe. No crea otro registro ni regenera contenido. Hay busqueda por
+asunto/titulo, paginacion, estados de carga/vacio/error y reintento.
+
+El listado esta disponible desde el menu, Nuevo informe y Revision. FUNCIONARIO
+consulta sus propios borradores y ADMINISTRADOR los borradores autorizados de todos
+los propietarios. REVISOR sin un rol de elaboracion no accede al listado. Los roles
+combinados conservan sus facultades. No se cambian asignaciones de usuarios.
+
+Revision tiene una bandeja con busqueda y filtro de estado aplicados en servidor,
+una vista de lectura, edicion explicita y pestanas Documento, Respaldo y comprobacion,
+e Historial. El panel de decision muestra el avance de las justificaciones y explica
+por que una accion esta deshabilitada. Los datos administrativos y las advertencias
+de lectura se pueden desplegar. Se protegen cambios sin guardar y se descartan
+respuestas HTTP tardias al cambiar de informe. Los botones evitan envios duplicados.
+La navegacion y las pantallas se adaptan a escritorio y movil; las pestanas admiten
+flechas, Home y End. La cabecera identifica todos los roles reconocidos del usuario.
+
+Contratos
+
+GET /solicitudes?limite=21&desplazamiento=0&busqueda=texto
+  Devuelve resumenes autorizados; el servidor admite limite 1..50 y busqueda <=200.
+  El propietario lo fija el caso de uso con la identidad verificada. No se acepta
+  un usuario_id enviado por el cliente para ampliar el acceso.
+
+GET /revision/informes conserva su respuesta de lista y agrega filtros opcionales
+estado y busqueda. Tambien devuelve solicitud_id, propietario, destino y asunto.
+El historial agrega solicitud_id y area_destino_id para mostrar las acciones que
+corresponden y abrir la elaboracion del informe existente.
+
+Las consultas nuevas se implementan a traves del puerto de solicitudes, el caso de
+uso y los adaptadores memoria/PostgreSQL. El SQL sigue en recursos empaquetados.
+No hay nuevas tablas, columnas, migraciones, politicas RLS ni cambios de aprobacion.
+No se crean usuarios, se modifican credenciales ni se escriben datos en Supabase.
+
+Verificacion local
+
+- Backend: pytest -q, sin pruebas externas: 315 pasaron en la ejecucion completa.
+  Las pruebas opt-in se omitieron; no equivalen a una prueba de Supabase real.
+- PostgreSQL 18: 5 pruebas seleccionadas de borradores y PMV3 pasaron en un cluster
+  nuevo exclusivo en loopback, con bases temporales y datos ficticios. Se detuvo
+  el cluster al finalizar. Comprueban filtro por propietario/area, estados,
+  paginacion, busqueda, versiones y las decisiones atomicas existentes.
+- Frontend: node --test tests/frontend/*.test.mjs: 61 pruebas pasaron.
+- ESLint y vite build: correctos.
+- Chromium real: revision y borradores a 1440 y 390 px; sin errores JS ni desborde
+  horizontal, con HTTP interceptado y datos ficticios. No valida sesiones reales.
+
+Entrega
+
+Backend y frontend deben publicarse juntos para disponer del listado y sus filtros.
+No se requieren cambios SQL. Los permisos efectivos y las fuentes accesibles siguen
+siendo determinados por el backend. Esta entrega no modifica los documentos ni las
+evidencias academicas anteriores y no acredita por si sola el despliegue productivo.
