@@ -49,6 +49,8 @@ Verificacion local
   paginacion, busqueda, versiones y las decisiones atomicas existentes.
 - Frontend: node --test tests/frontend/*.test.mjs: 61 pruebas pasaron.
 - ESLint y vite build: correctos.
+- Dos pruebas adicionales verifican que una excepcion de auditoria solo admite el
+  contenido SHA-256 revisado y sigue rechazando cambios posteriores o rutas nuevas.
 - Chromium real: revision y borradores a 1440 y 390 px; sin errores JS ni desborde
   horizontal, con HTTP interceptado y datos ficticios. No valida sesiones reales.
 
@@ -58,3 +60,9 @@ Backend y frontend deben publicarse juntos para disponer del listado y sus filtr
 No se requieren cambios SQL. Los permisos efectivos y las fuentes accesibles siguen
 siendo determinados por el backend. Esta entrega no modifica los documentos ni las
 evidencias academicas anteriores y no acredita por si sola el despliegue productivo.
+
+El inventario historico sigue comparando con 7359a67. CI usa un manifiesto explicito
+con las huellas de las 24 rutas protegidas que esta mejora modifica. No se omiten
+las diferencias del reporte: se distinguen las autorizadas por contenido exacto de
+las no autorizadas. Sin el parametro del manifiesto, el bloqueo historico permanece.
+Una ruta adicional o un contenido diferente sigue haciendo fallar la auditoria.

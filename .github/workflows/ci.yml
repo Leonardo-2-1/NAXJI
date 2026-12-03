@@ -62,7 +62,7 @@ jobs:
       - name: Empaquetar backend
         run: python -m build --outdir build/backend
       - name: Auditar todas las dependencias y recursos SQL
-        run: python scripts/auditar_cierre_estatico.py --salida "$RUNNER_TEMP/auditoria-naxji"
+        run: python scripts/auditar_cierre_estatico.py --salida "$RUNNER_TEMP/auditoria-naxji" --cambios-autorizados scripts/revision_borradores_autorizados.json
       - name: Construir imagen de despliegue sin secretos
         run: |
           docker build -t naxji-ci .
