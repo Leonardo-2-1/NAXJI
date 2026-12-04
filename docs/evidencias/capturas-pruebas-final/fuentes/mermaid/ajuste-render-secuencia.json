@@ -1,0 +1,10 @@
+{
+  "fuente": "docs/evidencias/ingenieria-inversa/analisis/diagramas/secuencia-revision.mmd",
+  "sha256_original": "8308d4fa656c033b1fdd4b9562d4e76c61efcc27947d769dfcb8c3e9784eba5d",
+  "sha256_entrada_render": "a49f2a39a19cab8ea0f68fbd2f3a0a8035c356ba397c2d76da14f66440b1b691",
+  "renderer": "Mermaid 12.4.1",
+  "motivo": "El parser trata el punto y coma literal dentro de Note como separador de sentencias y rechaza la fuente original.",
+  "transformacion": "Únicamente decision; no duplica -> decision#59; no duplica en la entrada al renderer. La nota visible mantiene el punto y coma.",
+  "archivo_original_modificado": false,
+  "relaciones_modificadas": false
+}

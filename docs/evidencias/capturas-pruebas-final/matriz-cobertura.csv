@@ -1,0 +1,110 @@
+﻿id_criterio,grupo,prueba_criterio,evidencias,estado,alcance_limitaciones
+CG-001,01-PMV1,PMV1-HU-001 — Iniciar sesión,PMV1-HU-001,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-002,01-PMV1,PMV1-HU-002 — Seleccionar plantilla y registrar datos,PMV1-HU-002,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-003,01-PMV1,PMV1-HU-IA-01 — Generar borrador asistido,PMV1-HU-IA-01,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-004,02-PMV2,PMV2-HU-003 — Cargar y procesar documentos,PMV2-HU-003,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-005,02-PMV2,PMV2-HU-IA-02 — Recuperar fuentes autorizadas,PMV2-HU-IA-02,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-006,02-PMV2,PMV2-HU-IA-03 — Mostrar citas y procedencia,PMV2-HU-IA-03,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-007,03-PMV3,PMV3-HU-IA-04 — Señalar contenido sin respaldo suficiente,PMV3-HU-IA-04,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-008,03-PMV3,"PMV3-HU-004 — Editar, aprobar o rechazar borrador",PMV3-HU-004,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-009,03-PMV3,PMV3-HU-005 — Consultar versiones y exportar informe,PMV3-HU-005,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-010,03-PMV3,PMV3-HU-006 — Consultar auditoría,PMV3-HU-006,cubierta,"Captura real de interfaz demo en memoria, commit 2679b0e; no servicios reales."
+CG-011,Funcionales,"Capturas posteriores de revisión, respaldo y borradores",UI-REVISION-20261203; UI-RESPALDO-20261203; UI-BORRADORES-20261203,cubierta,HTTP interceptado y datos ficticios; se separan de las diez HU.
+CG-012,Funcionales,Interfaz posterior con todos los servicios reales,,pendiente manual,No se localizaron capturas posteriores verificables con Auth/Storage/ML/RAG reales. No se prueba producción.
+CG-013,Automatizadas,Ejecución de pytest y resultado backend,QA-PYTEST-HISTORICO; CI-BACKEND,cubierta,Cortes diferentes. El job actual conserva 383 aprobadas y 21 omitidas.
+CG-014,Automatizadas,Resultado final frontend,QA-FRONTEND-HISTORICO; CI-FRONTEND,cubierta,Cortes distintos; 61 aprobadas en main 69cf90e.
+CG-015,Automatizadas,Pruebas PMV1,QA-PMV1,cubierta,"24 passed, una advertencia."
+CG-016,Automatizadas,Pruebas PMV2,QA-PMV2,cubierta,"31 passed, una advertencia."
+CG-017,Automatizadas,Pruebas PMV3,QA-PMV3,cubierta,"18 passed, una advertencia."
+CG-018,Automatizadas,Arquitectura hexagonal,QA-ARQUITECTURA; QA-ARQUITECTURA-HISTORICA,cubierta,13 actuales; 27 históricas de arquitectura/SQL. Son suites diferentes.
+CG-019,Automatizadas,Separación SQL,QA-SQL,cubierta,14 pruebas actuales; sin Supabase compartido.
+CG-020,Automatizadas,Seguridad y permisos,QA-SEGURIDAD,cubierta,23 pruebas locales; sin producción.
+CG-021,Automatizadas,Persistencia,QA-PERSISTENCIA,cubierta,"5 pruebas de revisión/borradores con PostgreSQL local aislado, entrega anterior del mismo día."
+CG-022,Automatizadas,ESLint,QA-ESLINT-HISTORICO,cubierta,Código de salida 0; se conserva salida original.
+CG-023,Automatizadas,Compilación frontend,QA-BUILD-HISTORICO; CI-FRONTEND,cubierta,Registros reales de compilación.
+CG-024,Automatizadas,Empaquetado backend,DOCKER-EMPAQUETADO; CI-DOCKER,cubierta,Wheel y sdist originales.
+CG-025,Automatizadas,GitHub Actions aprobado,CI-MAIN-PAGINA; CI-MAIN-METADATOS,cubierta,Run real 47248273016; se conserva log y estado final.
+CG-026,Machine Learning,Notebook original localizado,ML-NOTEBOOK,cubierta,"Hash coincide con auditoría; notebook sin outputs guardados. Captura documental, no GUI de Colab."
+CG-027,Machine Learning,Entrenamiento original,ML-ENTRENAMIENTO-DEFINIDO,parcial,Se conservan celdas de entrenamiento; faltan salidas del runtime original. No se reentrenó.
+CG-028,Machine Learning,Evaluación definida en notebook,ML-EVALUACION-DEFINIDA,parcial,Código original sin outputs. Los resultados disponibles se muestran por separado desde JSON histórico.
+CG-029,Machine Learning,Accuracy en conjuntos disponibles,ML-METRICAS-TEST30; ML-METRICAS-SONDEO60,cubierta,"Casos sintéticos, particiones y promedios originales; macro de catálogo vs tres clases diferenciados."
+CG-030,Machine Learning,Precision en conjuntos disponibles,ML-METRICAS-TEST30; ML-METRICAS-SONDEO60,cubierta,"Casos sintéticos, particiones y promedios originales; macro de catálogo vs tres clases diferenciados."
+CG-031,Machine Learning,Recall en conjuntos disponibles,ML-METRICAS-TEST30; ML-METRICAS-SONDEO60,cubierta,"Casos sintéticos, particiones y promedios originales; macro de catálogo vs tres clases diferenciados."
+CG-032,Machine Learning,F1-score en conjuntos disponibles,ML-METRICAS-TEST30; ML-METRICAS-SONDEO60,cubierta,"Casos sintéticos, particiones y promedios originales; macro de catálogo vs tres clases diferenciados."
+CG-033,Machine Learning,"Matrices de confusión, ambos conjuntos",ML-MATRIZ-TEST30-TIPO_INFORME; ML-MATRIZ-TEST30-AREA_DESTINO; ML-MATRICES-TEMAS-TEST30; ML-MATRIZ-SONDEO60-TIPO_INFORME; ML-MATRIZ-SONDEO60-AREA_DESTINO; ML-MATRICES-TEMAS-SONDEO60,cubierta,"Derivadas de matrices guardadas, sin nuevo ajuste del modelo."
+CG-034,Machine Learning,Predicciones reales de artefactos existentes,ML-INFERENCIAS-REALES,cubierta,Tres ejemplos sin etiquetas verdaderas; no permiten calcular precisión.
+CG-035,Machine Learning,Predicción real visible desde la aplicación,ML-INFERENCIAS-REALES,parcial,Existe respuesta del predictor local; falta captura de interfaz con predictor real. Las HU de demo usan predictor de prueba.
+CG-036,Machine Learning,"Procedencia, particiones y control de herramienta",ML-PROCEDENCIA; ML-CONTROL-HERRAMIENTA,cubierta,El control de un solo caso falló y no es evaluación independiente. No se oculta.
+CG-037,RAG,Carga documental,PMV2-HU-003; RAG-CITAS; RAG-MINAM,cubierta,HU con dobles; reporte de integración con servicios reales identificados.
+CG-038,RAG,Fragmentación,RAG-MINAM; RAG-PGVECTOR,cubierta,26 fragmentos MINAM; tiempos conservados.
+CG-039,RAG,Generación de embeddings,RAG-CORPUS-SINTETICO; RAG-MINAM,cubierta,"bge-m3 real, 1024 dimensiones; no se ejecutó ahora."
+CG-040,RAG,Recuperación de fragmentos,RAG-PGVECTOR; RAG-MINAM,cubierta,PG/pgvector real en integración; Auth/Storage con dobles.
+CG-041,RAG,Similitud,RAG-MINAM-SIMILITUD; PMV2-HU-IA-02,cubierta,Gráfico del JSON original; HU demo separada. Sin resultado no significa similitud medida igual a cero.
+CG-042,RAG,Fuentes y citas,RAG-CITAS; PMV2-HU-IA-03,cubierta,Respaldo del informe y origen del fragmento; no validación jurídica.
+CG-043,RAG,Corpus sintético,RAG-CORPUS-SINTETICO,cubierta,"18 combinaciones; cosine exhaustivo en Python, sin PostgreSQL ni LLM en esa evaluación."
+CG-044,RAG,Evaluación MINAM,RAG-MINAM; RAG-MINAM-SIMILITUD,cubierta,"6 consultas positivas, 2 negativas; Hit@1=4/6 y Hit@k=5/6; un falso negativo."
+CG-045,RAG,Consultas sin coincidencias,RAG-SIN-COINCIDENCIAS; RAG-MINAM,cubierta,Conservar también la positiva sin resultado MINAM-04 y las negativas 07/08.
+CG-046,Carga 750,"Total, resultados esperados, rechazos y errores",CARGA-RESUMEN; CARGA-OPERACIONES,cubierta,750 llamadas HTTP; 125 rechazos previstos; cero errores inesperados.
+CG-047,Carga 750,Duración y throughput,CARGA-RESUMEN,cubierta,45.8246711 s y 16.36672958 HTTP/s. No flujos completos por segundo.
+CG-048,Carga 750,Concurrencia,CARGA-RESUMEN,cubierta,"Máximo configurado 4, por fases fijas; sin ramp-up ni serie temporal inventada."
+CG-049,Carga 750,"P50, P95 y P99",CARGA-LATENCIAS; CARGA-PERCENTILES,cubierta,233.32915 / 294.5978 / 315.594178 ms globales; percentiles por familia originales.
+CG-050,Carga 750,Distribución de operaciones,CARGA-OPERACIONES; CARGA-JSONL,cubierta,Familias G1 a G5 y primeros ocho registros literales; JSONL completo en fuentes.
+CG-051,Carga 750,CPU y memoria,CARGA-CPU-MEMORIA,cubierta,Proceso arnés+API; excluye PG/GPU. CPU multicore puede exceder 100%. No energía ni CO₂.
+CG-052,OWASP ZAP,Frontend antes de correcciones,ZAP-ANTES-FRONTEND; ZAP-ANTES-02-FRONTEND,cubierta,Se preservan primera y segunda corrida.
+CG-053,OWASP ZAP,API antes de correcciones,ZAP-ANTES-API; ZAP-ANTES-02-API,cubierta,La primera tuvo cobertura de autenticación limitada; repetición corregida identificada.
+CG-054,OWASP ZAP,Alertas medias,ZAP-ALERTAS-MEDIAS,cubierta,CSP y protección contra marcos.
+CG-055,OWASP ZAP,Alertas bajas,ZAP-ALERTAS-BAJAS,cubierta,nosniff ausente en reporte inicial.
+CG-056,OWASP ZAP,Frontend después de correcciones,ZAP-DESPUES-FRONTEND,cubierta,Solo informativas en ese escaneo local.
+CG-057,OWASP ZAP,API después de correcciones,ZAP-DESPUES-API,cubierta,Solo informativas en ese escaneo local.
+CG-058,OWASP ZAP,Alertas informativas restantes,ZAP-INFORMATIVAS,cubierta,No se ocultan las informativas; no equivale a ausencia de vulnerabilidades.
+CG-059,OWASP ZAP,Comparación de resultados,ZAP-COMPARACION,cubierta,"Recuento de reglas por riesgo, no defectos explotados."
+CG-060,OWASP ZAP,"Correcciones CSP, marcos y nosniff",ZAP-CABECERAS; ZAP-COMPARACION,cubierta,Archivo público de preparación + resultados de laboratorio; sin probar edge/producción.
+CG-061,Understand,Proyecto y dashboard,UND-RESUMEN,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-062,Understand,Archivos analizados,UND-ARCHIVOS-METRICAS; UND-EXCLUSIONES,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-063,Understand,Líneas de código,UND-LINEAS; UND-ARCHIVOS-METRICAS,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-064,Understand,Clases y funciones,UND-CLASES; UND-ARCHIVOS-METRICAS,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-065,Understand,Complejidad ciclomática,UND-COMPLEJIDAD; UND-BURBUJAS,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-066,Understand,Funciones de mayor complejidad,UND-FUNCIONES-COMPLEJAS,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-067,Understand,Mantenibilidad,UND-MANTENIBILIDAD-METRICAS; UND-MANTENIBILIDAD-CLASES,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-068,Understand,Acoplamiento,UND-ACOPLAMIENTO-CONTROL; UND-ACOPLAMIENTO-DATOS; UND-ACOPLAMIENTO-METRICAS,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-069,Understand,Dependencias entre componentes,UND-DEPENDENCIAS; UND-ESTRUCTURA,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-070,Understand,Arquitectura hexagonal,UND-HEXAGONAL; UND-VERIFICACION-HEXAGONAL,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-071,Understand,Resultado del análisis,UND-ANALISIS; UND-EXCLUSIONES,parcial,"Reportes/gráficos históricos disponibles, Understand 8.1.1269 / commit 67d9db2. Falta captura de la GUI; pasos exactos en CAPTURAS_PENDIENTES.md."
+CG-072,FURPS+,Funcionalidad,MAPA-FURPS; PMV1-HU-001; PMV1-HU-002; PMV1-HU-IA-01; PMV2-HU-003; PMV2-HU-IA-02; PMV2-HU-IA-03; PMV3-HU-IA-04; PMV3-HU-004; PMV3-HU-005; PMV3-HU-006,cubierta,Relación documental; sin nueva puntuación. Usabilidad sin encuestas ni estudio formal.
+CG-073,FURPS+,Usabilidad,MAPA-FURPS; UI-REVISION-20261203; UI-RESPALDO-20261203; UI-BORRADORES-20261203,cubierta,Relación documental; sin nueva puntuación. Usabilidad sin encuestas ni estudio formal.
+CG-074,FURPS+,Fiabilidad,MAPA-FURPS; QA-SEGURIDAD; QA-PERSISTENCIA; DOCKER-FALLO-CERRADO,cubierta,Relación documental; sin nueva puntuación. Usabilidad sin encuestas ni estudio formal.
+CG-075,FURPS+,Rendimiento,MAPA-FURPS; CARGA-RESUMEN; CARGA-LATENCIAS; CARGA-CPU-MEMORIA,cubierta,Relación documental; sin nueva puntuación. Usabilidad sin encuestas ni estudio formal.
+CG-076,FURPS+,Soportabilidad,MAPA-FURPS; QA-ARQUITECTURA; QA-SQL; UND-RESUMEN; UND-HEXAGONAL,cubierta,Relación documental; sin nueva puntuación. Usabilidad sin encuestas ni estudio formal.
+CG-077,FURPS+,Restricciones adicionales,MAPA-FURPS; ZAP-CABECERAS; DOCKER-PREPARACION; CI-MAIN-METADATOS,cubierta,Relación documental; sin nueva puntuación. Usabilidad sin encuestas ni estudio formal.
+CG-078,Ingeniería inversa,Prompt 1: Descubrimiento Tecnológico,INV-01,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-079,Ingeniería inversa,Prompt 2: Detección Arquitectónica,INV-02,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-080,Ingeniería inversa,Prompt 3: Dependencias,INV-03,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-081,Ingeniería inversa,Prompt 4: Reconstrucción del Entorno,INV-04,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-082,Ingeniería inversa,Prompt 5: Variables de Entorno,INV-05,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-083,Ingeniería inversa,Prompt 6: Análisis de Logs,INV-06,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-084,Ingeniería inversa,Prompt 7: Descubrimiento Funcional,INV-07,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-085,Ingeniería inversa,Prompt 8: Reconstrucción del Dominio,INV-08,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-086,Ingeniería inversa,Prompt 9: Reconstrucción Arquitectónica,INV-09,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-087,Ingeniería inversa,Prompt 10: Evaluación Arquitectónica,INV-10,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-088,Ingeniería inversa,Prompt 11: Hallazgos,INV-11,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-089,Ingeniería inversa,Prompt 12: Generador Final,INV-12,cubierta,"Extracto del documento original, sin valores de variables sensibles; corte histórico, documento completo enlazado."
+CG-090,Ingeniería inversa,Diagrama original: clases-dominio,MERMAID-CLASES-DOMINIO,cubierta,"No se cambian entidades, relaciones ni sintaxis del archivo original. No es un gráfico de Understand."
+CG-091,Ingeniería inversa,Diagrama original: estados-documento,MERMAID-ESTADOS-DOCUMENTO,cubierta,"No se cambian entidades, relaciones ni sintaxis del archivo original. No es un gráfico de Understand."
+CG-092,Ingeniería inversa,Diagrama original: estados-informe,MERMAID-ESTADOS-INFORME,cubierta,"No se cambian entidades, relaciones ni sintaxis del archivo original. No es un gráfico de Understand."
+CG-093,Ingeniería inversa,Diagrama original: estados-solicitud,MERMAID-ESTADOS-SOLICITUD,cubierta,"No se cambian entidades, relaciones ni sintaxis del archivo original. No es un gráfico de Understand."
+CG-094,Ingeniería inversa,Diagrama original: secuencia-revision,MERMAID-SECUENCIA-REVISION,cubierta,"Mermaid 12.4.1 rechaza el punto y coma literal en una nota. Solo en la entrada al renderer se codifica como #59;. Fuente original, texto visible y relaciones conservados. Véase fuentes/mermaid/ajuste-render-secuencia.json. No es un gráfico de Understand."
+CG-095,Ingeniería inversa,Diagramas reales de Understand,UND-HEXAGONAL; UND-ESTRUCTURA; UND-DEPENDENCIAS,cubierta,Mismos archivos referenciados; no duplicados físicos.
+CG-096,ICACIT,Conocimientos de ingeniería,MAPA-ICACIT; QA-ARQUITECTURA; QA-SQL; UND-HEXAGONAL,cubierta,"Arquitectura y persistencia, sin calificación institucional."
+CG-097,ICACIT,Medio ambiente y sostenibilidad,MAPA-ICACIT; CARGA-CPU-MEMORIA; PMV3-HU-005,parcial,"Evidencia indirecta de recursos y flujo digital; energía, CO₂ y ahorro de papel no medidos."
+CG-098,ICACIT,Ingeniero y sociedad,MAPA-ICACIT; PMV3-HU-IA-04; QA-SEGURIDAD; RAG-CITAS,cubierta,Revisión humana y fuentes; sin encuesta/aceptación social.
+CG-099,ICACIT,Gestión de proyectos,MAPA-ICACIT; CI-MAIN-METADATOS; INV-11; INV-12,cubierta,Trazabilidad técnica; sin actas ni burndown inventados.
+CG-100,ICACIT,Diseño y desarrollo,MAPA-ICACIT; PMV1-HU-002; PMV3-HU-004; MERMAID-CLASES-DOMINIO,cubierta,"Flujo y modelo; evidencia técnica, no acreditación."
+CG-101,ICACIT,Análisis de problemas,MAPA-ICACIT; ZAP-COMPARACION; UND-FUNCIONES-COMPLEJAS; ML-PROCEDENCIA,cubierta,Resultados y límites conservados.
+CG-102,ICACIT,Herramientas modernas,MAPA-ICACIT; CI-MAIN-PAGINA; UND-RESUMEN; DOCKER-BUILD; RAG-PGVECTOR,cubierta,"Uso técnico de herramientas, sin certificación."
+CG-103,Docker y despliegue,Construcción Docker exitosa,DOCKER-BUILD; CI-DOCKER,cubierta,Reintento exitoso; tentativa inicial fallida enlazada en metodología.
+CG-104,Docker y despliegue,Empaquetado,DOCKER-EMPAQUETADO; CI-DOCKER,cubierta,Wheel y sdist; no despliegue externo.
+CG-105,Docker y despliegue,Health check,DOCKER-HEALTH,cubierta,"200 en smoke local histórico, red none."
+CG-106,Docker y despliegue,Arranque y fallo seguro sin configuración,DOCKER-ARRANQUE; DOCKER-FALLO-CERRADO,cubierta,Logs originales de arranque y salida esperada sin configuración.
+CG-107,Docker y despliegue,GitHub Actions,CI-MAIN-PAGINA,cubierta,Resultado de CI real.
+CG-108,Docker y despliegue,Preparación del despliegue,DOCKER-PREPARACION,cubierta,Dockerfile y Railway públicos; sin secretos.
+CG-109,Docker y despliegue,Despliegue externo realmente ejecutado,,no acreditado,No se encontró evidencia gráfica suficiente para acreditarlo. No se ejecutó una prueba contra producción.
