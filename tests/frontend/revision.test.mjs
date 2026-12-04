@@ -20,7 +20,7 @@ for (const rol of ["REVISOR", "FUNCIONARIO", "ADMINISTRADOR"]) test(`PMV3: ${rol
   const anteriorAdapter = axios.defaults.adapter;
   const posts = [];
   let root;
-  const historial = { informe_id: "i1", creado_por: "autor", titulo: "Informe ficticio", estado: rol === "FUNCIONARIO" ? "BORRADOR" : "EN_REVISION",
+  const historial = { informe_id: "i1", solicitud_id: "s1", propietario_id: "autor", area_destino_id: "area1", creado_por: "autor", titulo: "Informe ficticio", estado: rol === "FUNCIONARIO" ? "BORRADOR" : "EN_REVISION",
     eventos: [], versiones: [{ id: "v1", numero_version: 1, autor_id: "autor", fecha: "2026-11-26T12:00:00Z", estado: "BORRADOR",
       contenido: { antecedentes: "Contenido fuente", conclusiones: "Pendiente de verificación",
         encabezado: { asunto: "Asunto que se revisa", documento: { numero: "DEMO-REV-01", emisor: "Unidad ficticia" } } },
@@ -44,7 +44,7 @@ for (const rol of ["REVISOR", "FUNCIONARIO", "ADMINISTRADOR"]) test(`PMV3: ${rol
   try {
     sessionStorage.setItem("naxji_demo_token", "demo-funcionario");
     const sesion = await vite.ssrLoadModule("/src/adapters/in/web/services/session.js");
-    sesion.saveUser({ id: rol === "FUNCIONARIO" ? "autor" : "revisor", roles: [rol] });
+    sesion.saveUser({ id: rol === "FUNCIONARIO" ? "autor" : "revisor", roles: [rol], area_id: "area1" });
     const { default: Pagina } = await vite.ssrLoadModule("/src/adapters/in/web/pages/RevisionInformes.jsx");
     root = createRoot(document.getElementById("root"));
     await act(async () => root.render(React.createElement(BrowserRouter, null, React.createElement(Pagina))));
@@ -73,12 +73,12 @@ for (const rol of ["REVISOR", "FUNCIONARIO", "ADMINISTRADOR"]) test(`PMV3: ${rol
       assert.equal(boton("Aprobar versión"), undefined);
       await act(async () => boton("Enviar última versión").click());
       assert.equal(posts[0].body.numero_version, 1);
-      assert.match(document.body.textContent, /EN_REVISION/);
+      assert.match(document.body.textContent, /En revisión/);
     } else {
       assert.equal(boton("Aprobar versión"), undefined);
       await act(async () => boton("Consultar auditoría").click());
       assert.match(document.querySelector("table").textContent, /UsuarioAcciónInformeFecha y hora/);
-      assert.match(document.querySelector("tbody").textContent, /revisorAPROBADOi1/);
+      assert.match(document.querySelector("tbody").textContent, /revisorInforme aprobadoi1/);
     }
   } finally {
     if (root) await act(async () => root.unmount());

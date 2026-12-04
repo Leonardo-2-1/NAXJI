@@ -252,3 +252,6 @@
 .informe-documentos summary, .informe-fuentes summary { cursor: pointer; font-weight: 600; }
 .informe-documentos button { margin: .4rem .6rem .4rem 0; }
 .informe-fuentes blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid #648f83; }
+.informe-accesos { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.informe-accesos > a { color: #006b60; text-underline-offset: 4px; font-size: 13px; font-weight: 650; }
+@media (max-width: 700px) { .informe-accesos { align-items: flex-start; } }

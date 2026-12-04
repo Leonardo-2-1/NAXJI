@@ -15,16 +15,22 @@ class RevisionMemory(RevisionRepository):
         with self.memoria.lock:
             return deepcopy([e for e in self.memoria.revisiones if e["informe_id"] == informe_id])
 
-    def listar(self, usuario, limite, desplazamiento):
+    def listar(self, usuario, limite, desplazamiento, estado=None, busqueda=""):
         with self.memoria.lock:
             items = []
             for informe in self.memoria.informes.values():
                 solicitud = self.memoria.solicitudes[informe.solicitud_id]
+                if estado is not None and informe.estado != estado:
+                    continue
+                if busqueda.lower() not in f"{informe.titulo or ''} {solicitud.asunto}".lower():
+                    continue
                 if (Rol.ADMINISTRADOR in usuario.roles or solicitud.usuario_id == usuario.id
                     or (Rol.REVISOR in usuario.roles and usuario.area_id is not None
                         and usuario.area_id == solicitud.area_destino_id)):
                     items.append({"id": informe.id, "titulo": informe.titulo, "estado": informe.estado,
-                                  "creado_por": informe.creado_por, "fecha": informe.created_at})
+                                  "creado_por": informe.creado_por, "fecha": informe.created_at,
+                                  "solicitud_id": solicitud.id, "usuario_id": solicitud.usuario_id,
+                                  "area_destino_id": solicitud.area_destino_id, "asunto": solicitud.asunto})
             items.sort(key=lambda i: (i["fecha"], str(i["id"])), reverse=True)
             return deepcopy(items[desplazamiento:desplazamiento+limite])
 

@@ -39,6 +39,17 @@ def comprobaciones(historial):
             for a in historial["versiones"][-1]["advertencias"]}
 
 
+def test_filtros_revision_conservan_limites_de_identidad_y_area(caso):
+    _, d, autor, revisor, informe = caso
+    assert d.revision.listar(revisor, estado="EN_REVISION") == []
+    d.revision.enviar(informe.id, autor, 1)
+    assert len(d.revision.listar(revisor, estado="EN_REVISION", busqueda=informe.titulo.upper())) == 1
+    assert d.revision.listar(revisor, estado="BORRADOR") == []
+    assert d.revision.listar(revisor, busqueda="inexistente") == []
+    assert d.revision.listar(replace(revisor, area_id=uuid4()), estado="EN_REVISION") == []
+    assert d.revision.listar(revisor, limite=1, desplazamiento=1) == []
+
+
 def aprobar(deps, autor, revisor, iid, numero=1):
     h = deps.revision.enviar(iid, autor, numero)
     return deps.revision.decidir(iid, revisor, numero, "APROBADO", "Revisión humana de prueba", comprobaciones(h))

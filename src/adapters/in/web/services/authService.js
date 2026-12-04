@@ -89,8 +89,7 @@ export const puedeElaborar = (usuario = obtenerUsuarioGuardado()) => {
 
 export const etiquetaUsuario = (usuario = obtenerUsuarioGuardado()) => {
   const roles = rolesUsuario(usuario);
-  const rol = roles.find((item) => ETIQUETAS_ROL[item]);
   const nombre = usuario?.nombres || usuario?.email;
-  const etiqueta = ETIQUETAS_ROL[rol] || "Usuario";
+  const etiqueta = [...new Set(roles.filter(rol => ETIQUETAS_ROL[rol]).map(rol => ETIQUETAS_ROL[rol]))].join(" · ") || "Usuario";
   return nombre ? `${nombre} — ${etiqueta}` : etiqueta;
 };

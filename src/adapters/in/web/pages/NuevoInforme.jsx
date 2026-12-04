@@ -159,7 +159,7 @@ function FormularioInforme({ solicitudId, informeInicialId }) {
         if (esConfirmada(contexto)) {
           await cargarFormatos(actual, datos, () => activo, opciones);
         }
-        if (activo && actual.estado === "GENERADA") {
+        if (activo && (actual.estado === "GENERADA" || informeInicialId)) {
           try {
             const borrador = informeInicialId ? await obtenerInforme(informeInicialId)
               : await obtenerInformePorSolicitud(actual.id, opciones);
@@ -450,7 +450,8 @@ function FormularioInforme({ solicitudId, informeInicialId }) {
         <h1>Un informe, paso a paso.</h1>
         <p>Empiece con el asunto. Revise la propuesta y transforme sus datos en un borrador.</p>
       </div>
-      <span className="informe-insignia"><span aria-hidden="true">✦</span> Asistencia con IA · Revisión humana</span>
+      <div className="informe-accesos"><Link to="/borradores">Ver borradores guardados →</Link>
+        <span className="informe-insignia"><span aria-hidden="true">✦</span> Asistencia con IA · Revisión humana</span></div>
     </div>
     <PasosInforme actual={pasoActual} disponible={pasoDisponible} disabled={cargando || cargaFallida || ocupado}
       onChange={setPasoElegido} />

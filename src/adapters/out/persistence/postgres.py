@@ -22,6 +22,7 @@ from src.domain.entities.catalogo import TipoInforme, AreaMunicipal, Normativa
 from src.domain.entities.correspondencia_normativa import CorrespondenciaNormativa
 from src.domain.entities.plantilla import Plantilla, CampoPlantilla
 from src.domain.entities.solicitud import Solicitud, SolicitudValor
+from src.domain.entities.resumen_borrador import ResumenBorrador
 from src.domain.entities.prediccion_contexto import PrediccionContexto, NormativaPredicha
 from src.domain.entities.informe import Informe, VersionInforme
 from src.domain.services.errores import ConflictoEstado, DatosInvalidos
@@ -186,6 +187,15 @@ class PlantillaRepositoryPostgres(Repository, PlantillaRepository):
 
 
 class SolicitudRepositoryPostgres(Repository, SolicitudRepository):
+    def listar_borradores(self, usuario_id, limite, desplazamiento, busqueda=""):
+        with self.uow.connection() as c:
+            rows = c.execute(consulta("postgres", "listar_borradores"),
+                             (usuario_id, usuario_id, busqueda, limite, desplazamiento)).fetchall()
+            return [ResumenBorrador(**{**r,
+                "estado_solicitud": EstadoSolicitud(r["estado_solicitud"]),
+                "estado_informe": EstadoInforme(r["estado_informe"]) if r["estado_informe"] else None})
+                for r in rows]
+
     def guardar(self, solicitud):
         with self.uow.connection(write=True) as c:
             save(c, "solicitudes", solicitud, omit=("valores",))
