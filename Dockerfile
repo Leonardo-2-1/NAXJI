@@ -1,10 +1,10 @@
 FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c AS build
 WORKDIR /build
 COPY pyproject.toml requirements-runtime.lock.txt ./
-RUN --mount=type=cache,target=/root/.cache/pip \
+RUN --mount=type=cache,id=s/6f84b31a-7de4-40a2-8207-aefff9ef96fc-/root/.cache/pip,target=/root/.cache/pip \
     python -m pip wheel --timeout 120 --retries 3 --wheel-dir /wheels -r requirements-runtime.lock.txt
 COPY src ./src
-RUN --mount=type=cache,target=/root/.cache/pip \
+RUN --mount=type=cache,id=s/6f84b31a-7de4-40a2-8207-aefff9ef96fc-/root/.cache/pip,target=/root/.cache/pip \
     python -m pip wheel --timeout 120 --retries 3 --no-deps --wheel-dir /wheels .
 
 FROM python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c AS runtime
