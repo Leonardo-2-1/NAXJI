@@ -4,6 +4,8 @@ Se entrega configuración y artefactos de despliegue. **No se despliega ni se ca
 
 ## Backend
 
+El comando de inicio está fijado en `railway.toml` como `python /app/start.py`, igual que en el Dockerfile. Esto evita que un comando anterior del panel invoque Uvicorn con `${PORT:-8000}` como texto literal: los comandos Docker en formato exec no expanden variables de shell. El script existente obtiene `PORT` del entorno, lo convierte a entero y valida su rango antes de iniciar Uvicorn. Esta configuración no cambia el valor privado de `PORT` ni las credenciales del servicio. Si el servicio usa otro archivo de configuración, seleccionar `/railway.toml` o configurar ese mismo comando de inicio en el panel.
+
 `Dockerfile` usa Python 3.11 con digest fijado, dependencias de `requirements-runtime.lock.txt`, wheel instalado sin red en la etapa final, usuario `10001`, contexto limitado por `.dockerignore` y sin archivos `.env`. Las dependencias se cachean en una capa anterior al código; timeout y reintentos de PyPI son explícitos. El primer build local de release tuvo un timeout real de descarga; su log se conserva. Consultar el resultado del reintento y de CI en `RESULTADOS_CIERRE.md`.
 
 ```powershell
