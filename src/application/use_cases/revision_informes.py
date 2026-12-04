@@ -119,12 +119,13 @@ class RevisionInformes:
                     "secciones": secciones_revisables(version),
                     "sustento": version.sustento, "advertencias": advertencias_respaldo(version)})
             return {"informe_id": informe.id, "titulo": informe.titulo, "estado": informe.estado, "creado_por": informe.creado_por,
+                    "solicitud_id": solicitud.id, "area_destino_id": solicitud.area_destino_id,
                     "propietario_id": solicitud.usuario_id,
                     "versiones": versiones, "eventos": eventos}
 
-    def listar(self, usuario, limite=25, desplazamiento=0):
+    def listar(self, usuario, limite=25, desplazamiento=0, estado=None, busqueda=""):
         autorizar(usuario)
-        return self.repo.listar(usuario, limite, desplazamiento)
+        return self.repo.listar(usuario, limite, desplazamiento, estado, busqueda.strip())
 
     def auditoria(self, usuario, limite=50, desplazamiento=0, informe_id=None):
         autorizar(usuario)

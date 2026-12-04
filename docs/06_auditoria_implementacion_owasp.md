@@ -1,16 +1,17 @@
-# Verificación de seguridad
+# Verificación de las correcciones OWASP2021
 
-| Hallazgo | Evidencia real | Estado |
-|---|---|---|
-| OW-01 | `test_cache_y_logs_no_incluyen_token_ni_identificador`, middleware | Corregido localmente; proxy externo pendiente |
-| OW-02 | Test rechaza HTTP antes de enviar clave; tests de Storage privado existentes | Corregido en código; bucket real pendiente |
-| OW-03 | Tests CORS/Swagger; valores por entorno y documentación de orígenes | Corregido localmente; configuración desplegada pendiente |
-| OW-04 | npm producción y completo sin avisos en consulta actual; pip-audit runtime sin avisos tras actualizar; ambos SBOM | Corregido en versiones consultadas; no garantiza ausencia futura ni vulnerabilidades desconocidas |
-| OW-05 | Logs de rechazo sanitizados y eventos crear/editar/revisar/exportar; PG impide UPDATE/DELETE de eventos | Parcial: colector, alertas, retención y responsables externos pendientes |
-| OW-06 | Contratos Auth con dobles; perfiles/roles y permisos PG aislados; cookies cross-site probadas por cabeceras | Parcial: no se probaron Supabase compartido, navegador real cross-site ni revocación del proveedor |
-| OW-07 | 750 llamadas medidas, límites existentes conservados, fallo/reserva/concurrencia probados | Parcial: la carga usa dobles costosos; no se acordaron cuotas ni SLO institucionales |
-| OW-08 | Verificación de seis huellas previo a load; replay CSV/notebook y clones en memoria coincidentes | Parcial: procedencia técnica contrastada; autoría de etiquetas, custodia y protección del pipeline no certificadas |
+Base `main` **7359a67**. Los **3 PMV y 10 HU están aceptados para el cierre académico por instrucción del usuario**. La validación institucional externa queda fuera del alcance. Las pruebas omitidas conservan ese estado. No se modifican pilotos, predictor, RAG, HU-IA-04, esquema ni documentos académicos originales.
 
-Puntaje académico provisional de cobertura local, escala original 0/1/2: A01=1, A02=2, A03=2, A04=1, A05=2, A06=2, A07=1, A08=1, A09=1, A10=2: **15/20**. No es una certificación OWASP, una prueba de penetración ni un resultado de producción. Los avisos de dependencias son resultados del registro a la fecha de ejecución.
+| Objetivo | Antes válido (`antes-02`) | Después (`despues`) | Estado |
+|---|---|---|---|
+| Frontend build | 2 reglas medias,1 baja,2 informativas | 0 altas/medias/bajas; 2 informativas | Cabeceras corregidas en configuración estática emulada |
+| API de laboratorio | 1 regla baja,2 informativas | 0 altas/medias/bajas; 2 informativas | nosniff corregido en API |
+| Acceso autenticado del scanner | /auth/me200; identidad ficticia presente en 7462 de 7465 peticiones | Misma evidencia de cobertura | La identidad de prueba sí se aplicó |
 
-Regresión: consulte `verificacion-final-*/checks.json` y logs; las corridas fallidas quedan preservadas junto a las correcciones. Las nuevas pruebas no relajan las aserciones de permisos, atomicidad o citas existentes.
+Las7465 peticiones por corrida de API y las 750 de carga son ensayos distintos; no se mezclan. ZAP recorrió41 plantillas de ruta incluyendo respuestas negativas y rutas no identificadas. Las variantes de ataques no equivalen a nuevas funcionalidades probadas.
+
+Persisten informativos10027/10109 en frontend y 100000/10111 en API. No se encontró un secreto en la muestra del comentario. Los4xx no se cuentan como fallos500. No se demuestra con esto ausencia universal de vulnerabilidades, cobertura de toda la UI autenticada ni seguridad de servicios reales.
+
+Regresiones: `tests/test_cabeceras_seguridad.py` (6 casos); suite completa375/21 y 55 frontend. Se conservan SQL, transacciones, permisos, predictor, RAG y advertencias. JSON comparativo: `evidencias/cierre-seguridad-20261126/zap/comparacion.json`.
+
+Evidencia actual: [resultados](RESULTADOS_CIERRE.md), [observaciones cerradas y pendientes](MATRIZ_OBSERVACIONES_CIERRE.md), [12 entregables](INDICE_12_ENTREGABLES.md) y [preparación de despliegue](PREPARACION_DESPLIEGUE.md). Los logs históricos de `evidencias/cierre-trazable/` se conservan; no se suman suites repetidas para inflar resultados.

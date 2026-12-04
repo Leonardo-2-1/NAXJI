@@ -14,6 +14,7 @@ import "./styles/acceso.css";
 const NuevoInforme = lazy(cargarFormulario);
 const Documentos = lazy(() => import("./pages/Documentos"));
 const RevisionInformes = lazy(() => import("./pages/RevisionInformes"));
+const Borradores = lazy(() => import("./pages/Borradores"));
 
 function App() {
   return (
@@ -37,6 +38,7 @@ function App() {
         />
         <Route path="/documentos" element={<Documentos />} />
         <Route path="/revision" element={<RevisionInformes />} />
+        <Route path="/borradores" element={<Borradores />} />
       </Route>
     </Routes>
   );

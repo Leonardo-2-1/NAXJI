@@ -12,6 +12,7 @@ from src.application.use_cases.actualizar_borrador import ActualizarBorrador
 from src.application.use_cases.actualizar_solicitud import ActualizarSolicitud
 from src.application.use_cases.consultar_catalogos import ConsultarCatalogos
 from src.application.use_cases.crear_solicitud import CrearSolicitud
+from src.application.use_cases.listar_borradores import ListarBorradores
 from src.application.use_cases.generar_borrador import GenerarBorrador
 from src.application.use_cases.guardar_valores_solicitud import GuardarValoresSolicitud
 from src.application.use_cases.guardar_solicitud_completa import GuardarSolicitudCompleta
@@ -92,6 +93,7 @@ class Container:
         )
 
         self.crear_solicitud = CrearSolicitud(self.servicios)
+        self.listar_borradores = ListarBorradores(self.servicios)
         self.obtener_solicitud = ObtenerSolicitud(self.servicios)
         self.obtener_contexto = ObtenerContexto(self.servicios)
         self.actualizar_solicitud = ActualizarSolicitud(self.servicios)

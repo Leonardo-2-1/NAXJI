@@ -1,0 +1,70 @@
+2026-12-04T02:02:32.7170342Z #10 5.966 Saved /wheels/idna-3.20-py3-none-any.whl
+2026-12-04T02:02:32.7170796Z #10 5.966 Saved /wheels/joblib-1.6.0-py3-none-any.whl
+2026-12-04T02:02:32.7171423Z #10 5.968 Saved /wheels/lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl
+2026-12-04T02:02:32.7172202Z #10 5.973 Saved /wheels/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-04T02:02:32.7173062Z #10 5.976 Saved /wheels/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-04T02:02:32.7173679Z #10 5.977 Saved /wheels/psycopg-3.3.6-py3-none-any.whl
+2026-12-04T02:02:32.7174358Z #10 5.979 Saved /wheels/psycopg_binary-3.3.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+2026-12-04T02:02:32.7175009Z #10 5.979 Saved /wheels/pydantic-2.13.5-py3-none-any.whl
+2026-12-04T02:02:32.7176139Z #10 5.980 Saved /wheels/pydantic_core-2.46.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+2026-12-04T02:02:32.7176791Z #10 5.980 Saved /wheels/pypdf-6.21.4-py3-none-any.whl
+2026-12-04T02:02:32.7177281Z #10 5.981 Saved /wheels/python_docx-1.2.0-py3-none-any.whl
+2026-12-04T02:02:32.7177918Z #10 5.981 Saved /wheels/python_dotenv-1.2.3-py3-none-any.whl
+2026-12-04T02:02:32.7178499Z #10 5.981 Saved /wheels/python_multipart-0.0.32-py3-none-any.whl
+2026-12-04T02:02:32.7179037Z #10 5.982 Saved /wheels/reportlab-4.5.1-py3-none-any.whl
+2026-12-04T02:02:32.7179724Z #10 5.986 Saved /wheels/scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+2026-12-04T02:02:32.7180551Z #10 5.997 Saved /wheels/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+2026-12-04T02:02:32.7181193Z #10 5.997 Saved /wheels/starlette-1.7.0-py3-none-any.whl
+2026-12-04T02:02:32.7181736Z #10 5.997 Saved /wheels/threadpoolctl-3.7.0-py3-none-any.whl
+2026-12-04T02:02:32.7182291Z #10 5.998 Saved /wheels/typing_inspection-0.4.4-py3-none-any.whl
+2026-12-04T02:02:32.7182876Z #10 5.998 Saved /wheels/typing_extensions-4.16.0-py3-none-any.whl
+2026-12-04T02:02:32.7183400Z #10 5.998 Saved /wheels/tzdata-2026.4-py2.py3-none-any.whl
+2026-12-04T02:02:32.7183868Z #10 5.998 Saved /wheels/uvicorn-0.53.0-py3-none-any.whl
+2026-12-04T02:02:33.2538610Z #10 DONE 6.7s
+2026-12-04T02:02:33.4274029Z #11 DONE 0.0s
+2026-12-04T02:02:35.2852147Z #12 1.812   Created wheel for naxji-copilot-municipal-backend: filename=naxji_copilot_municipal_backend-0.1.0-py3-none-any.whl size=514323 sha256=fe6564d8036998646489ee5eeb1dbd8def3010cd786403cd6ed7cb7592a11535
+2026-12-04T02:02:35.2853995Z #12 1.814 Successfully built naxji-copilot-municipal-backend
+2026-12-04T02:02:35.2855183Z #12 DONE 1.9s
+2026-12-04T02:02:35.4990771Z #13 DONE 0.1s
+2026-12-04T02:02:35.4991806Z #14 [runtime 4/5] RUN python -m pip install --no-cache-dir --no-index --find-links=/wheels naxji-copilot-municipal-backend     && rm -rf /wheels     && useradd --system --uid 10001 --no-create-home naxji
+2026-12-04T02:02:36.4147280Z #14 0.956 Processing /wheels/naxji_copilot_municipal_backend-0.1.0-py3-none-any.whl
+2026-12-04T02:02:36.4148554Z #14 0.968 Processing /wheels/fastapi-0.141.1-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4149484Z #14 0.973 Processing /wheels/uvicorn-0.53.0-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4150364Z #14 0.977 Processing /wheels/pydantic-2.13.5-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4151261Z #14 0.982 Processing /wheels/httpx-0.28.1-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4152338Z #14 0.986 Processing /wheels/scikit_learn-1.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4153427Z #14 1.002 Processing /wheels/joblib-1.6.0-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4154457Z #14 1.006 Processing /wheels/psycopg-3.3.6-py3-none-any.whl (from psycopg[binary]<4,>=3.2->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4155462Z #14 1.011 Processing /wheels/python_dotenv-1.2.3-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4156398Z #14 1.015 Processing /wheels/python_docx-1.2.0-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4157286Z #14 1.019 Processing /wheels/pypdf-6.21.4-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4158401Z #14 1.023 Processing /wheels/python_multipart-0.0.32-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4159347Z #14 1.026 Processing /wheels/reportlab-4.5.1-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4160514Z #14 1.032 Processing /wheels/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4161769Z #14 1.042 Processing /wheels/certifi-2026.11.20-py3-none-any.whl (from naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.4162923Z #14 1.066 Processing /wheels/numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from scikit-learn==1.6.1->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5174627Z #14 1.085 Processing /wheels/scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from scikit-learn==1.6.1->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5175435Z #14 1.118 Processing /wheels/threadpoolctl-3.7.0-py3-none-any.whl (from scikit-learn==1.6.1->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5176095Z #14 1.135 Processing /wheels/starlette-1.7.0-py3-none-any.whl (from fastapi<1.0,>=0.115->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5176868Z #14 1.139 Processing /wheels/typing_extensions-4.16.0-py3-none-any.whl (from fastapi<1.0,>=0.115->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5177577Z #14 1.143 Processing /wheels/typing_inspection-0.4.4-py3-none-any.whl (from fastapi<1.0,>=0.115->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5178642Z #14 1.146 Processing /wheels/annotated_doc-0.0.5-py3-none-any.whl (from fastapi<1.0,>=0.115->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5179340Z #14 1.155 Processing /wheels/anyio-4.15.1-py3-none-any.whl (from httpx<1,>=0.28->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5179930Z #14 1.159 Processing /wheels/httpcore-1.0.9-py3-none-any.whl (from httpx<1,>=0.28->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5180536Z #14 1.162 Processing /wheels/idna-3.20-py3-none-any.whl (from httpx<1,>=0.28->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.5181145Z #14 1.169 Processing /wheels/h11-0.16.0-py3-none-any.whl (from httpcore==1.*->httpx<1,>=0.28->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.6329840Z #14 1.194 Processing /wheels/cloudpickle-3.1.2-py3-none-any.whl (from joblib->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.6331191Z #14 1.232 Processing /wheels/psycopg_binary-3.3.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from psycopg[binary]<4,>=3.2->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.6331999Z #14 1.246 Processing /wheels/annotated_types-0.8.0-py3-none-any.whl (from pydantic<3.0,>=2.9->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.6332781Z #14 1.249 Processing /wheels/pydantic_core-2.46.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from pydantic<3.0,>=2.9->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.6333629Z #14 1.268 Processing /wheels/lxml-6.1.3-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (from python-docx<2,>=1.2->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.6334537Z #14 1.284 Processing /wheels/charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (from reportlab<5,>=4.4->naxji-copilot-municipal-backend)
+2026-12-04T02:02:36.7932131Z #14 1.294 Processing /wheels/click-8.5.0-py3-none-any.whl (from uvicorn<1.0,>=0.30->naxji-copilot-municipal-backend)
+2026-12-04T02:02:43.7335085Z #14 8.263 useradd warning: naxji's uid 10001 is greater than SYS_UID_MAX 999
+2026-12-04T02:02:43.7335439Z #14 DONE 8.4s
+2026-12-04T02:02:43.9231351Z #15 DONE 0.0s
+2026-12-04T02:02:43.9231861Z #16 exporting to image
+2026-12-04T02:02:53.5303709Z #16 naming to docker.io/library/naxji-ci:latest done
+2026-12-04T02:02:53.5304164Z #16 unpacking to docker.io/library/naxji-ci:latest
+2026-12-04T02:02:55.0291050Z #16 unpacking to docker.io/library/naxji-ci:latest 1.6s done
+2026-12-04T02:02:55.0661427Z #16 DONE 11.3s

@@ -1,0 +1,4 @@
+# Los reportes originales de herramientas conservan espacios de payloads/plantillas.
+# Las reglas de whitespace de código y documentación redactada no se relajan.
+docs/evidencias/cierre-seguridad-20261126/** -text whitespace=-blank-at-eol,-blank-at-eof
+docs/evidencias/understand/** -text whitespace=-blank-at-eol,-blank-at-eof

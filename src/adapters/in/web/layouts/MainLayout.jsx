@@ -1,8 +1,15 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 
 import Header from "../components/Header";
+import { puedeElaborar } from "../services/authService";
 
 function MainLayout() {
+  const navegacion = useRef(null);
+  const { pathname } = useLocation();
+  useEffect(() => {
+    navegacion.current?.querySelector('[aria-current="page"]')?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+  }, [pathname]);
   return (
     <div className="app-container">
       <a className="skip-link" href="#contenido-principal">Saltar al contenido</a>
@@ -12,7 +19,10 @@ function MainLayout() {
         <aside className="sidebar" aria-label="Navegación principal">
           <p className="sidebar-label">ESPACIO DE TRABAJO</p>
 
-          <nav aria-label="Informes">
+          <nav ref={navegacion} aria-label="Informes">
+          {puedeElaborar() && <NavLink to="/borradores" className={({ isActive }) => isActive ? "menu-item active" : "menu-item"}>
+            <span className="menu-icon" aria-hidden="true">▤</span> Borradores
+          </NavLink>}
           <NavLink
             to="/nuevo-informe"
             className={({ isActive }) =>

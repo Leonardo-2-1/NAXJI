@@ -1,0 +1,20 @@
+2026-12-04T02:02:06.4929893Z =========================== short test summary info ============================
+2026-12-04T02:02:06.4930393Z SKIPPED [1] tests/test_auth_integration.py:6: Auth real: requiere .env.local y .env.auth-test
+2026-12-04T02:02:06.4930946Z SKIPPED [1] tests/test_catalogos_supabase.py:49: Supabase: prueba opt-in
+2026-12-04T02:02:06.4931412Z SKIPPED [1] tests/test_catalogos_supabase.py:67: Supabase: prueba opt-in
+2026-12-04T02:02:06.4931843Z SKIPPED [1] tests/test_catalogos_supabase.py:109: Supabase: prueba opt-in
+2026-12-04T02:02:06.4932354Z SKIPPED [1] tests/test_correspondencias_postgres.py:134: Ollama real: opt-in
+2026-12-04T02:02:06.4932781Z SKIPPED [2] tests/test_formato_mdt.py:66: Ollama real opt-in
+2026-12-04T02:02:06.4933279Z SKIPPED [2] tests/test_inspeccion_contenido_real.py:21: Ollama y PostgreSQL aislado: opt-in
+2026-12-04T02:02:06.4933787Z SKIPPED [1] tests/test_inspeccion_piloto.py:260: Ollama real: opt-in
+2026-12-04T02:02:06.4934223Z SKIPPED [2] tests/test_ollama_integration.py:23: Ollama real: prueba opt-in
+2026-12-04T02:02:06.4934756Z SKIPPED [1] tests/test_piloto_v2_ollama.py:25: Requiere Ollama real y PostgreSQL local aislado: opt-in
+2026-12-04T02:02:06.4935563Z SKIPPED [1] tests/test_pmv2_postgres.py:229: Embeddings y Ollama reales: opt-in
+2026-12-04T02:02:06.4936242Z SKIPPED [1] tests/test_pmv2_postgres.py:287: Embeddings reales y pgvector: opt-in
+2026-12-04T02:02:06.4936769Z SKIPPED [1] tests/test_supabase_integration.py:43: Supabase: prueba opt-in
+2026-12-04T02:02:06.4937239Z SKIPPED [1] tests/test_supabase_integration.py:70: Supabase: prueba opt-in
+2026-12-04T02:02:06.4937681Z SKIPPED [1] tests/test_supabase_integration.py:88: Supabase: prueba opt-in
+2026-12-04T02:02:06.4938478Z SKIPPED [1] tests/test_supabase_integration.py:126: Supabase: prueba opt-in
+2026-12-04T02:02:06.4938963Z SKIPPED [1] tests/test_supabase_integration.py:150: Supabase: prueba opt-in
+2026-12-04T02:02:06.4939419Z SKIPPED [1] tests/test_supabase_integration.py:173: Supabase: prueba opt-in
+2026-12-04T02:02:06.4939851Z 383 passed, 21 skipped, 1 warning in 17.96s

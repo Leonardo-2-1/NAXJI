@@ -1,0 +1,102 @@
+{
+  "docs/evidencias/cierre-trazable/ml/procedencia-particiones-validacion.json": {
+    "copia": "fuentes/originales/cierre-trazable/ml/procedencia-particiones-validacion.json",
+    "sha256": "a8df024c6e74474edbdc57637026ba7d16fe1dba576989c85e8042999f3abcb4",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-trazable/ml/evaluacion-herramienta.json": {
+    "copia": "fuentes/originales/cierre-trazable/ml/evaluacion-herramienta.json",
+    "sha256": "9cabc1abd586106316d85f32594149191cb308529695f313a7aabed6a3aeccca",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-trazable/rag-minam-real.json": {
+    "copia": "fuentes/originales/cierre-trazable/rag-minam-real.json",
+    "sha256": "61e7e2154bf111c6d0d4a98b4a3bd76d36b6fb3a29108c41ca3cb36f826ed769",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-trazable/rag-embeddings-reales.json": {
+    "copia": "fuentes/originales/cierre-trazable/rag-embeddings-reales.json",
+    "sha256": "05197bab9bc6c26753df1cb07728aea5520ab9b7eea4adefe0ee21e1764d2743",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-seguridad-20261126/carga-750-final/resultado.json": {
+    "copia": "fuentes/originales/cierre-seguridad-20261126/carga-750-final/resultado.json",
+    "sha256": "e526c927560184fcea723ec78171128ddd3591cf3f72b4bda1b5aea693be4623",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-seguridad-20261126/carga-750-final/transacciones.jsonl": {
+    "copia": "fuentes/originales/cierre-seguridad-20261126/carga-750-final/transacciones.jsonl",
+    "sha256": "b61a7dab2ce7095b1de3e65dd0c1e71490c762d80a7c0dfadd29fe4a2323d718",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-seguridad-20261126/carga-750-final/recursos.json": {
+    "copia": "fuentes/originales/cierre-seguridad-20261126/carga-750-final/recursos.json",
+    "sha256": "408718e9420cc142d374b3b6c3c04a34cd0ea21b20c042d18bde82cfa96749c9",
+    "copia_exacta": true
+  },
+  "docs/evidencias/understand/resumen.json": {
+    "copia": "fuentes/originales/understand/resumen.json",
+    "sha256": "f39a8f09f25d3f2b576f87776caf4795772a129f712e551cdd3332c30c8b5d57",
+    "copia_exacta": true
+  },
+  "docs/evidencias/understand/configuracion.json": {
+    "copia": "fuentes/originales/understand/configuracion.json",
+    "sha256": "07e80478ac829abbe7b46197279c2f91206f1bd3abdda10e2a7cfe74b3c52a26",
+    "copia_exacta": true
+  },
+  "docs/evidencias/understand/metricas-archivos.csv": {
+    "copia": "fuentes/originales/understand/metricas-archivos.csv",
+    "sha256": "5e4a2b8488b3e9096520b63e29a068370bdb8183a1491db7fb58d5cadbdc69fc",
+    "copia_exacta": true
+  },
+  "docs/evidencias/understand/mantenibilidad-archivos.csv": {
+    "copia": "fuentes/originales/understand/mantenibilidad-archivos.csv",
+    "sha256": "ffa33040dba0501082b4acced200b721e1505b4ceee9d3a9d94f0c0f58a17c4c",
+    "copia_exacta": true
+  },
+  "docs/evidencias/understand/acoplamiento-archivos.csv": {
+    "copia": "fuentes/originales/understand/acoplamiento-archivos.csv",
+    "sha256": "2006cb2f1c7c9a4ea1cf0b578cf83f6d49195423075e965b0c968e6a8b8ddec0",
+    "copia_exacta": true
+  },
+  "docs/evidencias/understand/alcance-archivos.json": {
+    "copia": "fuentes/originales/understand/alcance-archivos.json",
+    "sha256": "acd67b169a206ae64706562ff998439e475825c6d97afaf4c885594af3b63a0e",
+    "copia_exacta": true
+  },
+  "docs/evidencias/cierre-seguridad-20261126/zap/comparacion.json": {
+    "copia": "fuentes/originales/cierre-seguridad-20261126/zap/comparacion.json",
+    "sha256": "061271f3a7eeae82a1e201a72a795c23fe794259e7eee5d7e52975fbcf47d207",
+    "copia_exacta": true
+  },
+  "docs/evidencias/auditoria-final/predicciones_sklearn.json": {
+    "copia": "fuentes/originales/auditoria-final/predicciones_sklearn.json",
+    "sha256": "5e71af8394c9fc4ae9ad397e7e913b1329e88d5003f331d48c3621d00d6e04ec",
+    "copia_exacta": true
+  },
+  "docs/evidencias/ingenieria-inversa/analisis/diagramas/clases-dominio.mmd": {
+    "copia": "fuentes/mermaid/clases-dominio.mmd",
+    "sha256": "4140f53a997d2e26662720b53d6c9935106f9334d75ff925297ae601d267346d",
+    "copia_exacta": true
+  },
+  "docs/evidencias/ingenieria-inversa/analisis/diagramas/estados-documento.mmd": {
+    "copia": "fuentes/mermaid/estados-documento.mmd",
+    "sha256": "d32d94cbb34c15d35ca0f887de1df27c39b75ce5b253e5921a91a559c75eaa20",
+    "copia_exacta": true
+  },
+  "docs/evidencias/ingenieria-inversa/analisis/diagramas/estados-informe.mmd": {
+    "copia": "fuentes/mermaid/estados-informe.mmd",
+    "sha256": "0c3566a4763e996d65fe33f74a08b5ba50f853a81345b9609932da9decc855ba",
+    "copia_exacta": true
+  },
+  "docs/evidencias/ingenieria-inversa/analisis/diagramas/estados-solicitud.mmd": {
+    "copia": "fuentes/mermaid/estados-solicitud.mmd",
+    "sha256": "309b4d702c678dd78f24b88e3a94e0c7c2731c777996bfbdb6cf6d426b27e356",
+    "copia_exacta": true
+  },
+  "docs/evidencias/ingenieria-inversa/analisis/diagramas/secuencia-revision.mmd": {
+    "copia": "fuentes/mermaid/secuencia-revision.mmd",
+    "sha256": "8308d4fa656c033b1fdd4b9562d4e76c61efcc27947d769dfcb8c3e9784eba5d",
+    "copia_exacta": true
+  }
+}

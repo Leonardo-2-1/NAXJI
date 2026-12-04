@@ -1,6 +1,7 @@
 from uuid import UUID
 
-from fastapi import APIRouter
+from typing import Annotated
+from fastapi import APIRouter, Query
 
 from src.application.ports.input.solicitud_use_case import DatosSolicitud
 from src.infrastructure.dependencies import Dependencias, Usuario
@@ -10,9 +11,18 @@ from ..schemas.solicitud_request import (
 )
 from ..schemas.solicitud_response import SolicitudResponse
 from ..schemas.informe_response import InformeResponse, representar_informe
+from ..schemas.borrador_response import BorradorResponse
 
 
 router = APIRouter(prefix="/solicitudes", tags=["Solicitudes"], responses=RESPUESTAS_ERROR)
+
+
+@router.get("", response_model=list[BorradorResponse], summary="Listar borradores autorizados para continuar su elaboración")
+def listar(usuario: Usuario, deps: Dependencias,
+           limite: Annotated[int, Query(ge=1, le=50)] = 20,
+           desplazamiento: Annotated[int, Query(ge=0)] = 0,
+           busqueda: Annotated[str, Query(max_length=200)] = ""):
+    return deps.listar_borradores.ejecutar(usuario, limite, desplazamiento, busqueda)
 
 
 @router.post("", response_model=SolicitudResponse, status_code=201, summary="Crear una solicitud en BORRADOR")

@@ -349,11 +349,20 @@ body {
 
 @media (max-width: 768px) {
   .sidebar {
-    display: none;
+    width: 100%;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid #d8e4e4;
   }
 
+  .main-container { flex-direction: column; }
+  .sidebar nav { display: flex; gap: 6px; overflow-x: auto; }
+  .sidebar .menu-item { flex-shrink: 0; margin: 0; font-size: 12px; }
+  .sidebar-label, .sidebar-note { display: none; }
+
   .content {
-    padding: 20px;
+    padding: 20px 14px;
+    min-width: 0;
   }
 
   .header {

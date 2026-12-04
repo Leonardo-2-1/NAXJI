@@ -40,6 +40,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0 # El inventario contrasta los componentes protegidos con 7359a67.
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.11'
@@ -59,6 +60,13 @@ jobs:
           npm run lint
           npm run build
       - name: Empaquetar backend
-        run: python -m build
+        run: python -m build --outdir build/backend
+      - name: Auditar todas las dependencias y recursos SQL
+        run: python scripts/auditar_cierre_estatico.py --salida "$RUNNER_TEMP/auditoria-naxji" --cambios-autorizados scripts/revision_borradores_autorizados.json
+      - name: Construir imagen de despliegue sin secretos
+        run: |
+          docker build -t naxji-ci .
+          test "$(docker image inspect --format '{{.Config.User}}' naxji-ci)" = "10001"
+          docker run --rm --entrypoint python naxji-ci -c "from importlib.resources import files; import src.adapters.out.persistence as p; resources=list(files(p).joinpath('sql').glob('*/*.sql')); assert resources and all(r.read_text().strip() for r in resources); print(len(resources))"
       - name: Verificar diff
         run: git diff --check
